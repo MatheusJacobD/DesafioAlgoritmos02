@@ -1,23 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atividade</title>
 </head>
+
 <body>
-   <input type="text" id="palpite01" placeholder="Digite 1º palpite"> |
-   <input type="text" id="palpite02" placeholder="Digite 2º palpite"> |
-   <input type="text" id="palpite03" placeholder="Digite 3º palpite"> |
-   <input type="text" id="palpite04" placeholder="Digite 4º palpite"> |
-   <input type="text" id="palpite05" placeholder="Digite 5º palpite"> 
+    <input type="text" id="palpite01" placeholder="Digite 1º palpite"> |
+    <input type="text" id="palpite02" placeholder="Digite 2º palpite"> |
+    <input type="text" id="palpite03" placeholder="Digite 3º palpite"> |
+    <input type="text" id="palpite04" placeholder="Digite 4º palpite"> |
+    <input type="text" id="palpite05" placeholder="Digite 5º palpite">
 
-   <button onclick="palpitar()">Exibir Resultado</button>
+    <button onclick="palpitar()">Exibir Resultado</button>
 
-   <div id="resultado"></div>
+    <div id="resultado"></div>
+
+    <h2>Meus Campeões</h2>
+    <input type="text" id="campeaoUsuario" placeholder="Digite seu campeao">
+    <button onclick="adicionar()">Adicionar</button>
+
+    <p id="idcamps"></p>
+
+    <h2>Buscar</h2>
+    <input type="text" id="pesquisaUsuario" placeholder="Digite sua busca">
+    <button onclick="pesquisar()">Pesquisar</button>
+
+    <p id="idPesquisa"></p>
 </body>
 <script>
-    function palpitar(){
+    let camps = [];
+    let vencedores = ["Matheus Jacob", "Vitor da Luz", "Pedro Ludovic", "Marina Santos", "Raphael Canudo"];
+
+    function palpitar() {
         let p1 = palpite01.value;
         let p2 = palpite02.value;
         let p3 = palpite03.value;
@@ -26,7 +43,7 @@
 
         let palpites = [p1, p2, p3, p4, p5];
 
-        let vencedores = ["Matheus Jacob", "Vitor da Luz", "Pedro Ludovic", "Marina Santos", "Raphael Canudo"];
+        
 
         let acertos = 0;
 
@@ -34,35 +51,35 @@
 
         let palpitesErrados = [];
 
-        if (vencedores[0] == palpites[0]){
+        if (vencedores[0] == palpites[0]) {
             acertos++;
             palpitesCertos.push(vencedores[0]);
         } else {
             palpitesErrados.push(vencedores[0]);
         }
 
-        if (vencedores[1] == palpites[1]){
+        if (vencedores[1] == palpites[1]) {
             acertos++;
             palpitesCertos.push(vencedores[1]);
         } else {
             palpitesErrados.push(vencedores[1]);
         }
 
-        if (vencedores[2] == palpites[2]){
+        if (vencedores[2] == palpites[2]) {
             acertos++;
             palpitesCertos.push(vencedores[2]);
         } else {
             palpitesErrados.push(vencedores[2]);
         }
 
-        if (vencedores[3] == palpites[3]){
+        if (vencedores[3] == palpites[3]) {
             acertos++;
             palpitesCertos.push(vencedores[3]);
         } else {
             palpitesErrados.push(vencedores[3]);
         }
 
-        if (vencedores[4] == palpites[4]){
+        if (vencedores[4] == palpites[4]) {
             acertos++;
             palpitesCertos.push(vencedores[4]);
         } else {
@@ -82,10 +99,9 @@
 
             Acertos: ${palpitesCertos} <br>
             Erros: ${palpitesErrados} <br>
-
         `;
 
-        if (acertos >= 3){
+        if (acertos >= 3) {
             resultado.innerHTML += `
                 <br><br>
                 Você conhece bem essa competição!
@@ -96,6 +112,57 @@
                 Você precisa acompanhar mais essa competição!
             `;
         }
+
+        resultado.innerHTML += `
+        <br><br>
+
+            Vencedor: ${vencedores[0].toUpperCase()}
+        `;
+    }
+
+    function adicionar() {
+
+        let camp = campeaoUsuario.value;
+
+        camps.push(camp);
+
+
+        idcamps.innerHTML = `
+            Campeões cadastrados: ${camps}.
+        `;
+    }
+
+    function pesquisar(){
+        let pesquisa = pesquisaUsuario.value;
+        let userCheck = "Não";
+        let systemCheck = "Não";
+        let ambasListas = "Não";
+        let nenhumaLista = "Não";
+
+        if (camps.includes(pesquisa)){
+            userCheck = "Sim";
+        } 
+
+        if (vencedores.includes(pesquisa)){
+            systemCheck = "Sim";
+        } 
+
+        if (userCheck == "Sim" && systemCheck == "Sim"){
+            ambasListas = "Sim";
+        }
+
+        if (userCheck == "Não" && systemCheck == "Não"){
+            nenhumaLista = "Sim";
+        }
+
+
+        idPesquisa.innerHTML = `
+            Nome está na lista do usuário: ${userCheck} <br>
+            Nome está na lista oficial: ${systemCheck} <br>
+            O nome está em ambas listas: ${ambasListas} <br>
+            O nome não está em nenhuma lista: ${nenhumaLista}
+        `;
     }
 </script>
+
 </html>
