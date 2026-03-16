@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade</title>
+</head>
+<body>
+   <input type="text" id="palpite01" placeholder="Digite 1º palpite"> |
+   <input type="text" id="palpite02" placeholder="Digite 2º palpite"> |
+   <input type="text" id="palpite03" placeholder="Digite 3º palpite"> |
+   <input type="text" id="palpite04" placeholder="Digite 4º palpite"> |
+   <input type="text" id="palpite05" placeholder="Digite 5º palpite"> 
+
+   <button onclick="palpitar()">Exibir Resultado</button>
+
+   <div id="resultado"></div>
+</body>
+<script>
+    function palpitar(){
+        let p1 = palpite01.value;
+        let p2 = palpite02.value;
+        let p3 = palpite03.value;
+        let p4 = palpite04.value;
+        let p5 = palpite05.value;
+
+        let palpites = [p1, p2, p3, p4, p5];
+
+        let vencedores = ["Matheus Jacob", "Vitor da Luz", "Pedro Ludovic", "Marina Santos", "Raphael Canudo"];
+
+        let acertos = 0;
+
+        let palpitesCertos = [];
+
+        let palpitesErrados = [];
+
+        if (vencedores[0] == palpites[0]){
+            acertos++;
+            palpitesCertos.push(vencedores[0]);
+        } else {
+            palpitesErrados.push(vencedores[0]);
+        }
+
+        if (vencedores[1] == palpites[1]){
+            acertos++;
+            palpitesCertos.push(vencedores[1]);
+        } else {
+            palpitesErrados.push(vencedores[1]);
+        }
+
+        if (vencedores[2] == palpites[2]){
+            acertos++;
+            palpitesCertos.push(vencedores[2]);
+        } else {
+            palpitesErrados.push(vencedores[2]);
+        }
+
+        if (vencedores[3] == palpites[3]){
+            acertos++;
+            palpitesCertos.push(vencedores[3]);
+        } else {
+            palpitesErrados.push(vencedores[3]);
+        }
+
+        if (vencedores[4] == palpites[4]){
+            acertos++;
+            palpitesCertos.push(vencedores[4]);
+        } else {
+            palpitesErrados.push(vencedores[4]);
+        }
+
+        resultado.innerHTML = `
+            <br>
+            1º - ${vencedores[0]} - ${palpites[0]} <br>
+            2º - ${vencedores[1]} - ${palpites[1]} <br>
+            3º - ${vencedores[2]} - ${palpites[2]} <br> 
+            4º - ${vencedores[3]} - ${palpites[3]} <br>
+            5º - ${vencedores[4]} - ${palpites[4]} <br><br>
+
+            Você acertou ${acertos} palpites <br>
+            Você errou ${5 - acertos} palpites <br><br>
+
+            Acertos: ${palpitesCertos} <br>
+            Erros: ${palpitesErrados} <br>
+
+        `;
+
+        if (acertos >= 3){
+            resultado.innerHTML += `
+                <br><br>
+                Você conhece bem essa competição!
+            `;
+        } else {
+            resultado.innerHTML += `
+                <br><br>
+                Você precisa acompanhar mais essa competição!
+            `;
+        }
+    }
+</script>
+</html>
